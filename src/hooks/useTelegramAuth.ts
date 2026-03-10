@@ -39,12 +39,12 @@ export function useTelegramAuth() {
         }
 
         const supabaseUrl = 'https://zdkojggnpujpmscxswoe.supabase.co';
-        const response = await fetch(`${supabaseUrl}/functions/v1/telegram-auth`, {
+        const response = await fetch(`${supabaseUrl}/functions/v1/dynamic-responder`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ initData }),
+          body: JSON.stringify({ initData: WebApp.initData }),
         });
 
         if (!response.ok) {
